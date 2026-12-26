@@ -152,3 +152,38 @@ header .visit{
   background-color: #1a3c8c;
   color: aliceblue;
 }
+
+.tour-card {
+    width: 250px;
+    height: 400px;
+    perspective: 1000px;
+}
+
+.tour-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s; /* Плавная анимация поворота */
+}
+
+.tour-front, .tour-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden; /* Прячет сторону, когда она отвернута от зрителя */
+    overflow-y: auto;
+}
+
+.tour-back {
+    transform: rotateY(180deg); /* Изначально разворачиваем заднюю сторону «спиной» */
+}
+
+.tour-card:hover .tour-inner {
+    transform: rotateY(180deg); /* При наведении крутим весь внутренний контейнер */
+}
+
+.tour-card img {
+    width: 100%;
+    height: auto;
+}
+
