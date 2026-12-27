@@ -155,35 +155,22 @@ header .visit{
 
 .tour-card {
     width: 250px;
-    height: 400px;
-    perspective: 1000px;
+    height: auto;
+}
+.tour-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden; /* Ограничивает область увеличения рамками контейнера */
 }
 
-.tour-inner {
-    position: relative;
+.tour-image img {
     width: 100%;
     height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s; /* Плавная анимация поворота */
+    object-fit: cover; /* Сохраняет пропорции изображения, заполняя весь блок без искажений */
+    transition: transform 0.5s ease; /* Делает анимацию увеличения плавной */
 }
 
-.tour-front, .tour-back {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden; /* Прячет сторону, когда она отвернута от зрителя */
-    overflow-y: auto;
-}
-
-.tour-back {
-    transform: rotateY(180deg); /* Изначально разворачиваем заднюю сторону «спиной» */
-}
-
-.tour-card:hover .tour-inner {
-    transform: rotateY(180deg); /* При наведении крутим весь внутренний контейнер */
-}
-
-.tour-card img {
-    width: 100%;
-    height: auto;
+.tour-image:hover img {
+    transform: scale(1.2); /* Увеличивает фотографию на 20% при наведении на контейнер */
 }
 
