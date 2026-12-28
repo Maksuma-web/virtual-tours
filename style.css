@@ -102,7 +102,9 @@ footer {
 .services .container {
   margin: 10px 0;
   display: flex;
-  gap: 10px;
+  justify-content: center; /* Выравнивает карточки по центру страницы */
+  flex-wrap: wrap;         /* Переносит карточки на новую строку на узких экранах */
+  gap: 24px;
 }
 
 .services .card {
@@ -154,13 +156,28 @@ header .visit{
 }
 
 .tour-card {
-    width: 250px;
-    height: auto;
+  width: 250px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  width: 300px;
+  background-color: #fff8ee;       /* Приятный светлый фон под стать твоему скриншоту */
+  border: 2px solid #e0cbb0;       /* Аккуратная рамка */
+  border-radius: 16px;             /* Скругление углов карточки */
+  padding: 18px;                   /* Внутренние отступы от краев рамки до текста */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Мягкая тень для объема */
+  display: flex;
+  flex-direction: column;          /* Выстраивает содержимое внутри карточки вертикально */
+  font-family: sans-serif;
 }
+
 .tour-image {
     width: 100%;
     height: 220px;
     overflow: hidden; /* Ограничивает область увеличения рамками контейнера */
+    border-radius: 10px;
+    margin-bottom: 12px;
 }
 
 .tour-image img {
@@ -174,3 +191,17 @@ header .visit{
     transform: scale(1.2); /* Увеличивает фотографию на 20% при наведении на контейнер */
 }
 
+/* Стилизация кнопки для аккуратного вида */
+.card button {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border: 1px solid #b59b7c;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+  align-self: flex-start; /* Кнопка не растягивается на всю ширину */
+}
+
+.card button:hover {
+  background-color: #f0e2d0;
+}
